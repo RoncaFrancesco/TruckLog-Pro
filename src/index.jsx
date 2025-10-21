@@ -11,3 +11,14 @@ root.render(
     <App />
   </React.StrictMode>
 );
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register(`${process.env.PUBLIC_URL}/service-worker.js`)
+      .catch((error) => {
+        // eslint-disable-next-line no-console
+        console.error('Service worker registration failed:', error);
+      });
+  });
+}

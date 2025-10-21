@@ -85,7 +85,8 @@ export const exportToCSV = (entries) => {
     'Trasferta',
     'Sgancio KM',
     'Aggancio KM',
-    'Pausa Giornaliera'
+    'Pausa Giornaliera',
+    'Note'
   ];
   
   // Converti entries in righe CSV
@@ -107,7 +108,8 @@ export const exportToCSV = (entries) => {
     entry.transfer || '',
     entry.unhookKm || '',
     entry.hookKm || '',
-    entry.dailyPause || ''
+    entry.dailyPause || '',
+    entry.notes || ''
   ]);
   
   // Crea CSV content

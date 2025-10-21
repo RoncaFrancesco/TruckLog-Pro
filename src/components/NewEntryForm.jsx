@@ -13,13 +13,21 @@ const NewEntryForm = ({
   isEditing = false 
 }) => {
   const [formData, setFormData] = useState(() => {
-    if (initialData) return initialData;
-    
-    return {
+    const baseValues = {
       ...DEFAULT_FORM_VALUES,
-      licensePlate: settings.licensePlate || '',
-      truckModel: settings.truckModel || '',
+      licensePlate: settings.licensePlate || DEFAULT_FORM_VALUES.licensePlate,
+      truckModel: settings.truckModel || DEFAULT_FORM_VALUES.truckModel,
     };
+
+    if (initialData) {
+      return {
+        ...baseValues,
+        ...initialData,
+        notes: initialData.notes ?? ''
+      };
+    }
+
+    return baseValues;
   });
 
   const [errors, setErrors] = useState([]);
@@ -358,6 +366,21 @@ const NewEntryForm = ({
           onChange={handleChange}
           placeholder="0"
           className="w-full p-2 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all"
+        />
+      </div>
+
+      {/* Note */}
+      <div>
+        <label className="block text-sm font-semibold text-gray-700 mb-1">
+          Note
+        </label>
+        <textarea
+          name="notes"
+          value={formData.notes}
+          onChange={handleChange}
+          placeholder="Aggiungi dettagli importanti, promemoria o informazioni extra sul viaggio"
+          rows="4"
+          className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all resize-y"
         />
       </div>
 

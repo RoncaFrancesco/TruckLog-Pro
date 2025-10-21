@@ -4,6 +4,7 @@ import React from 'react';
 import { Truck, Upload, Download, Settings as SettingsIcon, CheckCircle } from 'lucide-react';
 import { VALIDATION_MESSAGES } from '../constants';
 import { createBackup, restoreBackup, imageToBase64, validateImageSize, validateImageType } from '../utils/exportUtils';
+import PWAInstallPrompt from './PWAInstallPrompt';
 
 const SettingsView = ({ settings, onUpdateSettings, entries, onRestoreData }) => {
   const handleImageUpload = (e) => {
@@ -174,6 +175,8 @@ const SettingsView = ({ settings, onUpdateSettings, entries, onRestoreData }) =>
           </p>
         </div>
       </div>
+
+      <PWAInstallPrompt />
 
       {/* Info App */}
       <div className="bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg p-4 text-center border border-gray-300">

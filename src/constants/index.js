@@ -24,7 +24,8 @@ export const DEFAULT_FORM_VALUES = {
   transfer: 'NO',
   unhookKm: '',
   hookKm: '',
-  dailyPause: ''
+  dailyPause: '',
+  notes: ''
 };
 
 export const VALIDATION_MESSAGES = {
